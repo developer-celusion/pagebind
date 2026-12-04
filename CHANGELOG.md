@@ -1,3 +1,7 @@
+## 0.9.1
+
+- Updated `README.md` documentation.
+
 ## 0.9.0
 
 - Initial pre-1.0 release of `pagebind`:
