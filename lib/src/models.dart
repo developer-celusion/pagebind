@@ -82,39 +82,39 @@ class Compression {
 
   /// Longest edge 1240 px, JPEG quality 60.
   const Compression.small({bool grayscale = false})
-      : this._(
-          preset: CompressionPreset.small,
-          maxLongestEdgePx: 1240,
-          quality: 60,
-          grayscale: grayscale,
-        );
+    : this._(
+        preset: CompressionPreset.small,
+        maxLongestEdgePx: 1240,
+        quality: 60,
+        grayscale: grayscale,
+      );
 
   /// Longest edge 1754 px (~150 DPI on A4), JPEG quality 75.
   const Compression.balanced({bool grayscale = false})
-      : this._(
-          preset: CompressionPreset.balanced,
-          maxLongestEdgePx: 1754,
-          quality: 75,
-          grayscale: grayscale,
-        );
+    : this._(
+        preset: CompressionPreset.balanced,
+        maxLongestEdgePx: 1754,
+        quality: 75,
+        grayscale: grayscale,
+      );
 
   /// Longest edge 2480 px, JPEG quality 85.
   const Compression.high({bool grayscale = false})
-      : this._(
-          preset: CompressionPreset.high,
-          maxLongestEdgePx: 2480,
-          quality: 85,
-          grayscale: grayscale,
-        );
+    : this._(
+        preset: CompressionPreset.high,
+        maxLongestEdgePx: 2480,
+        quality: 85,
+        grayscale: grayscale,
+      );
 
   /// No resize, JPEG quality 92.
   const Compression.original({bool grayscale = false})
-      : this._(
-          preset: CompressionPreset.original,
-          maxLongestEdgePx: null,
-          quality: 92,
-          grayscale: grayscale,
-        );
+    : this._(
+        preset: CompressionPreset.original,
+        maxLongestEdgePx: null,
+        quality: 92,
+        grayscale: grayscale,
+      );
 
   /// Custom compression parameters.
   ///
@@ -124,12 +124,12 @@ class Compression {
     this.maxLongestEdgePx,
     this.quality = 75,
     this.grayscale = false,
-  })  : preset = CompressionPreset.custom,
-        assert(quality >= 1 && quality <= 100, 'quality must be 1..100'),
-        assert(
-          maxLongestEdgePx == null || maxLongestEdgePx > 0,
-          'maxLongestEdgePx must be positive',
-        );
+  }) : preset = CompressionPreset.custom,
+       assert(quality >= 1 && quality <= 100, 'quality must be 1..100'),
+       assert(
+         maxLongestEdgePx == null || maxLongestEdgePx > 0,
+         'maxLongestEdgePx must be positive',
+       );
 
   /// The selected preset.
   final CompressionPreset preset;
@@ -145,11 +145,11 @@ class Compression {
 
   /// Serializes this configuration for platform channel transport.
   Map<String, Object?> toMap() => <String, Object?>{
-        'preset': preset.name,
-        'maxLongestEdgePx': maxLongestEdgePx,
-        'quality': quality,
-        'grayscale': grayscale,
-      };
+    'preset': preset.name,
+    'maxLongestEdgePx': maxLongestEdgePx,
+    'quality': quality,
+    'grayscale': grayscale,
+  };
 
   @override
   bool operator ==(Object other) =>
@@ -161,8 +161,7 @@ class Compression {
           grayscale == other.grayscale;
 
   @override
-  int get hashCode =>
-      Object.hash(preset, maxLongestEdgePx, quality, grayscale);
+  int get hashCode => Object.hash(preset, maxLongestEdgePx, quality, grayscale);
 }
 
 /// Configuration for a [PageBindSession].
@@ -174,9 +173,12 @@ class PageBindConfig {
     this.maxInputBytesPerFile = 25 * 1024 * 1024,
     this.maxPixelDimension = 16000,
     this.staleSessionMaxAge = const Duration(hours: 24),
-  })  : assert(maxItems > 0, 'maxItems must be positive'),
-        assert(maxInputBytesPerFile > 0, 'maxInputBytesPerFile must be positive'),
-        assert(maxPixelDimension > 0, 'maxPixelDimension must be positive');
+  }) : assert(maxItems > 0, 'maxItems must be positive'),
+       assert(
+         maxInputBytesPerFile > 0,
+         'maxInputBytesPerFile must be positive',
+       ),
+       assert(maxPixelDimension > 0, 'maxPixelDimension must be positive');
 
   /// Default compression applied to items without a per-item override.
   final Compression compression;
@@ -297,17 +299,17 @@ class PageItem {
 
   @override
   int get hashCode => Object.hash(
-        id,
-        source,
-        displayName,
-        thumbnailPath,
-        width,
-        height,
-        originalBytes,
-        estimatedBytes,
-        rotation,
-        compressionOverride,
-      );
+    id,
+    source,
+    displayName,
+    thumbnailPath,
+    width,
+    height,
+    originalBytes,
+    estimatedBytes,
+    rotation,
+    compressionOverride,
+  );
 }
 
 /// Describes a file that was rejected during a multi-selection import.
@@ -332,10 +334,7 @@ class RejectedItem {
 /// Result of a picker operation containing both accepted and rejected items.
 class AddResult {
   /// Creates an [AddResult].
-  const AddResult({
-    required this.added,
-    required this.rejected,
-  });
+  const AddResult({required this.added, required this.rejected});
 
   /// Empty result returned when the user cancels a picker.
   static const AddResult empty = AddResult(
@@ -389,8 +388,8 @@ class PageSize {
 
   /// Custom page dimensions in PDF points (1 pt = 1/72 inch).
   const PageSize.custom(this.widthPt, this.heightPt)
-      : name = 'custom',
-        assert(widthPt > 0 && heightPt > 0, 'Page dimensions must be positive');
+    : name = 'custom',
+      assert(widthPt > 0 && heightPt > 0, 'Page dimensions must be positive');
 
   /// Preset name or `'custom'`.
   final String name;

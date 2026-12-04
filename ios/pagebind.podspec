@@ -1,6 +1,6 @@
 Pod::Spec.new do |s|
   s.name             = 'pagebind'
-  s.version          = '1.0.0'
+  s.version          = '0.9.0'
   s.summary          = 'Headless capture-to-PDF Flutter plugin.'
   s.description      = <<-DESC
 Headless Flutter plugin for Android and iOS that captures or picks images from

@@ -68,10 +68,7 @@ class NativePreparedImage {
 
 /// Session creation response from the native layer.
 class NativeSessionInfo {
-  const NativeSessionInfo({
-    required this.sessionId,
-    required this.sessionDir,
-  });
+  const NativeSessionInfo({required this.sessionId, required this.sessionDir});
 
   final String sessionId;
   final String sessionDir;
@@ -79,10 +76,7 @@ class NativeSessionInfo {
 
 /// Native picker response containing accepted and rejected items.
 class NativeAddResult {
-  const NativeAddResult({
-    required this.added,
-    required this.rejected,
-  });
+  const NativeAddResult({required this.added, required this.rejected});
 
   final List<NativePageItem> added;
   final List<RejectedItem> rejected;
@@ -99,29 +93,19 @@ abstract class PageBindPlatform {
   });
 
   /// Launches the system camera and returns 0 or 1 captured items.
-  Future<List<NativePageItem>> captureFromCamera({
-    required String sessionId,
-  });
+  Future<List<NativePageItem>> captureFromCamera({required String sessionId});
 
   /// Launches the system photo picker.
-  Future<NativeAddResult> pickImages({
-    required String sessionId,
-    int? limit,
-  });
+  Future<NativeAddResult> pickImages({required String sessionId, int? limit});
 
   /// Launches the system document picker for images.
-  Future<NativeAddResult> pickFiles({
-    required String sessionId,
-    int? limit,
-  });
+  Future<NativeAddResult> pickFiles({required String sessionId, int? limit});
 
   /// Returns whether Android lost camera data from a previous process death.
   Future<bool> hasLostData();
 
   /// Recovers any lost camera capture into [sessionId].
-  Future<List<NativePageItem>> recoverLostData({
-    required String sessionId,
-  });
+  Future<List<NativePageItem>> recoverLostData({required String sessionId});
 
   /// Decodes, rotates, resizes, and JPEG-encodes an item for PDF embedding.
   Future<NativePreparedImage> prepareImageForPdf({
@@ -132,10 +116,7 @@ abstract class PageBindPlatform {
   });
 
   /// Deletes cached files for [itemId] in [sessionId].
-  Future<void> removeItem({
-    required String sessionId,
-    required String itemId,
-  });
+  Future<void> removeItem({required String sessionId, required String itemId});
 
   /// Deletes all item files in [sessionId] while keeping the session alive.
   Future<void> clearSession({required String sessionId});
@@ -147,17 +128,15 @@ abstract class PageBindPlatform {
   Future<int> purgeStaleSessions({required int maxAgeMs});
 
   /// Opens the system "save as" dialog for [pdfPath].
-  Future<bool> saveAs({
-    required String pdfPath,
-    required String fileName,
-  });
+  Future<bool> saveAs({required String pdfPath, required String fileName});
 }
 
 /// Hand-written typed [MethodChannel] implementation of [PageBindPlatform].
 class MethodChannelPageBind implements PageBindPlatform {
   /// Creates a [MethodChannelPageBind].
   MethodChannelPageBind([MethodChannel? channel])
-      : _channel = channel ?? const MethodChannel('dev.pagebind.pagebind/methods');
+    : _channel =
+          channel ?? const MethodChannel('dev.pagebind.pagebind/methods');
 
   final MethodChannel _channel;
 
@@ -306,11 +285,13 @@ class MethodChannelPageBind implements PageBindPlatform {
     final rejectedList =
         (map['rejected'] as List<Object?>? ?? const <Object?>[])
             .cast<Map<Object?, Object?>>()
-            .map((r) => RejectedItem(
-                  displayName: r['displayName']! as String,
-                  reason: r['reason']! as String,
-                  code: _parseErrorCode(r['code'] as String? ?? 'unknown'),
-                ))
+            .map(
+              (r) => RejectedItem(
+                displayName: r['displayName']! as String,
+                reason: r['reason']! as String,
+                code: _parseErrorCode(r['code'] as String? ?? 'unknown'),
+              ),
+            )
             .toList();
     return NativeAddResult(added: addedList, rejected: rejectedList);
   }

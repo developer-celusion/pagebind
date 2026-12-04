@@ -15,10 +15,7 @@ class PageBindExampleApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'PageBind Example',
-      theme: ThemeData(
-        colorSchemeSeed: Colors.indigo,
-        useMaterial3: true,
-      ),
+      theme: ThemeData(colorSchemeSeed: Colors.indigo, useMaterial3: true),
       home: const CaptureToPdfPage(),
     );
   }
@@ -76,7 +73,9 @@ class _CaptureToPdfPageState extends State<CaptureToPdfPage> {
     super.dispose();
   }
 
-  Future<void> _runSafely(Future<void> Function(PageBindSession s) action) async {
+  Future<void> _runSafely(
+    Future<void> Function(PageBindSession s) action,
+  ) async {
     final session = _session;
     if (session == null) return;
     try {
@@ -97,7 +96,7 @@ class _CaptureToPdfPageState extends State<CaptureToPdfPage> {
       final task = session.createPdf(
         options: const PdfOptions(
           pageSize: PageSize.a4,
-          orientation: PageOrientation.auto,
+          orientation: PageOrientation.portrait,
           margin: 24,
           fit: PageFit.contain,
           fileName: 'scan_bundle.pdf',
@@ -268,14 +267,17 @@ class _CaptureToPdfPageState extends State<CaptureToPdfPage> {
                       final items = snapshot.data ?? const <PageItem>[];
                       if (items.isEmpty) {
                         return const Center(
-                          child: Text('Add pages using Camera, Photos, or Files.'),
+                          child: Text(
+                            'Add pages using Camera, Photos, or Files.',
+                          ),
                         );
                       }
                       return ReorderableListView.builder(
                         itemCount: items.length,
                         onReorder: (oldIndex, newIndex) {
-                          final target =
-                              newIndex > oldIndex ? newIndex - 1 : newIndex;
+                          final target = newIndex > oldIndex
+                              ? newIndex - 1
+                              : newIndex;
                           session.move(from: oldIndex, to: target);
                         },
                         itemBuilder: (context, index) {

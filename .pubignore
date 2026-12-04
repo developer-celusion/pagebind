@@ -1,0 +1,11 @@
+PRD.md
+.github/
+*.iml
+.idea/
+.dart_tool/
+build/
+doc/
+example/build/
+example/.dart_tool/
+example/*.iml
+example/.idea/

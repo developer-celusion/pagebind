@@ -22,7 +22,7 @@ class PageBind {
 
   /// Creates a new [PageBindSession] with an isolated app-private cache folder.
   ///
-  /// Automatically purges stale sessions older than [config.staleSessionMaxAge]
+  /// Automatically purges stale sessions older than [PageBindConfig.staleSessionMaxAge]
   /// before creating the new session.
   static Future<PageBindSession> createSession({
     PageBindConfig config = const PageBindConfig(),
@@ -79,10 +79,10 @@ class PageBindSession {
     required PageBindConfig config,
     required String sessionId,
     required String sessionDir,
-  })  : _platform = platform,
-        _config = config,
-        _sessionId = sessionId,
-        _sessionDir = sessionDir;
+  }) : _platform = platform,
+       _config = config,
+       _sessionId = sessionId,
+       _sessionDir = sessionDir;
 
   final PageBindPlatform _platform;
   final PageBindConfig _config;
@@ -113,7 +113,9 @@ class PageBindSession {
     _ensureNotDisposed();
     _ensureCapacityFor(1);
 
-    final nativeItems = await _platform.captureFromCamera(sessionId: _sessionId);
+    final nativeItems = await _platform.captureFromCamera(
+      sessionId: _sessionId,
+    );
     if (nativeItems.isEmpty) return const <PageItem>[];
 
     final added = _appendNativeItems(nativeItems, compression: compression);
@@ -310,11 +312,7 @@ class PageBindSession {
             // First 50% of progress per item is native preparation, or report
             // preparation step cleanly up to total.
             progressController.add(
-              PdfProgress(
-                done: i + 1,
-                total: total,
-                currentItemId: item.id,
-              ),
+              PdfProgress(done: i + 1, total: total, currentItemId: item.id),
             );
           }
         }

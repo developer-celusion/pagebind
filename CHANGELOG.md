@@ -1,6 +1,6 @@
-## 1.0.0
+## 0.9.0
 
-- Initial release of `pagebind`:
+- Initial pre-1.0 release of `pagebind`:
   - Session-based headless API (`PageBind`, `PageBindSession`, `PageItem`, `PdfTask`).
   - System camera capture, photo picker, and document picker on Android and iOS without storage permissions.
   - Native image decoding, downsampling, EXIF orientation baking, metadata stripping, and JPEG compression presets (`small`, `balanced`, `high`, `original`, `custom`).

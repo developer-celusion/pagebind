@@ -16,7 +16,20 @@ Uint8List buildSyntheticJpeg({
   return Uint8List.fromList(<int>[
     0xFF, 0xD8, // SOI
     0xFF, 0xE0, 0x00, 0x10, // APP0
-    0x4A, 0x46, 0x49, 0x46, 0x00, 0x01, 0x01, 0x00, 0x00, 0x01, 0x00, 0x01, 0x00, 0x00,
+    0x4A,
+    0x46,
+    0x49,
+    0x46,
+    0x00,
+    0x01,
+    0x01,
+    0x00,
+    0x00,
+    0x01,
+    0x00,
+    0x01,
+    0x00,
+    0x00,
     0xFF, sofMarker, // SOF0 / SOF2
     0x00, 0x08 + components * 3, // length
     0x08, // precision
@@ -73,7 +86,9 @@ void main() {
 
     test('throws unsupportedFormat on non-JPEG bytes', () {
       expect(
-        () => PdfWriter.parseJpegHeader(Uint8List.fromList([0x89, 0x50, 0x4E, 0x47])),
+        () => PdfWriter.parseJpegHeader(
+          Uint8List.fromList([0x89, 0x50, 0x4E, 0x47]),
+        ),
         throwsA(
           isA<PageBindException>().having(
             (e) => e.code,
@@ -98,47 +113,54 @@ void main() {
       }
     });
 
-    test('writes valid multi-page PDF with DCTDecode and no /Info metadata', () async {
-      final p1 = File('${tempDir.path}/p1.jpg');
-      final p2 = File('${tempDir.path}/p2.jpg');
-      await p1.writeAsBytes(buildSyntheticJpeg(width: 800, height: 1200, components: 3));
-      await p2.writeAsBytes(buildSyntheticJpeg(width: 1600, height: 900, components: 1));
+    test(
+      'writes valid multi-page PDF with DCTDecode and no /Info metadata',
+      () async {
+        final p1 = File('${tempDir.path}/p1.jpg');
+        final p2 = File('${tempDir.path}/p2.jpg');
+        await p1.writeAsBytes(
+          buildSyntheticJpeg(width: 800, height: 1200, components: 3),
+        );
+        await p2.writeAsBytes(
+          buildSyntheticJpeg(width: 1600, height: 900, components: 1),
+        );
 
-      final outPath = '${tempDir.path}/out.pdf';
-      final progressEvents = <int>[];
+        final outPath = '${tempDir.path}/out.pdf';
+        final progressEvents = <int>[];
 
-      final result = await PdfWriter.writePdf(
-        images: [
-          PdfImageInput(jpegPath: p1.path, width: 800, height: 1200),
-          PdfImageInput(jpegPath: p2.path, width: 1600, height: 900),
-        ],
-        outputPath: outPath,
-        options: const PdfOptions(
-          pageSize: PageSize.a4,
-          orientation: PageOrientation.auto,
-          margin: 24,
-          fit: PageFit.contain,
-        ),
-        onPageWritten: (done, total) => progressEvents.add(done),
-      );
+        final result = await PdfWriter.writePdf(
+          images: [
+            PdfImageInput(jpegPath: p1.path, width: 800, height: 1200),
+            PdfImageInput(jpegPath: p2.path, width: 1600, height: 900),
+          ],
+          outputPath: outPath,
+          options: const PdfOptions(
+            pageSize: PageSize.a4,
+            orientation: PageOrientation.auto,
+            margin: 24,
+            fit: PageFit.contain,
+          ),
+          onPageWritten: (done, total) => progressEvents.add(done),
+        );
 
-      expect(result.pageCount, 2);
-      expect(result.sizeBytes, greaterThan(0));
-      expect(progressEvents, [1, 2]);
-      expect(await File('$outPath.tmp').exists(), isFalse);
+        expect(result.pageCount, 2);
+        expect(result.sizeBytes, greaterThan(0));
+        expect(progressEvents, [1, 2]);
+        expect(await File('$outPath.tmp').exists(), isFalse);
 
-      final pdfText = latin1.decode(await File(outPath).readAsBytes());
-      expect(pdfText.startsWith('%PDF-1.4\n'), isTrue);
-      expect(pdfText.trimRight().endsWith('%%EOF'), isTrue);
-      expect(pdfText, contains('/Filter /DCTDecode'));
-      expect(pdfText, contains('/DeviceRGB'));
-      expect(pdfText, contains('/DeviceGray'));
-      expect(pdfText, contains('/Count 2'));
-      expect(pdfText, isNot(contains('/Info')));
-      // Page 1 portrait A4, Page 2 landscape A4
-      expect(pdfText, contains('/MediaBox [0 0 595.28 841.89]'));
-      expect(pdfText, contains('/MediaBox [0 0 841.89 595.28]'));
-    });
+        final pdfText = latin1.decode(await File(outPath).readAsBytes());
+        expect(pdfText.startsWith('%PDF-1.4\n'), isTrue);
+        expect(pdfText.trimRight().endsWith('%%EOF'), isTrue);
+        expect(pdfText, contains('/Filter /DCTDecode'));
+        expect(pdfText, contains('/DeviceRGB'));
+        expect(pdfText, contains('/DeviceGray'));
+        expect(pdfText, contains('/Count 2'));
+        expect(pdfText, isNot(contains('/Info')));
+        // Page 1 portrait A4, Page 2 landscape A4
+        expect(pdfText, contains('/MediaBox [0 0 595.28 841.89]'));
+        expect(pdfText, contains('/MediaBox [0 0 841.89 595.28]'));
+      },
+    );
 
     test('supports PageSize.fitImage and PageFit.cover clipping', () async {
       final p1 = File('${tempDir.path}/p1.jpg');

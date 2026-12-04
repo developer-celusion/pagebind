@@ -292,9 +292,7 @@ class PdfWriter {
 
       // Object 1: Catalog
       offsets[1] = position;
-      await writeAscii(
-        '1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n',
-      );
+      await writeAscii('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
 
       // Object 2: Pages
       offsets[2] = position;
