@@ -1,0 +1,6 @@
+linter:
+  rules:
+    - avoid_print
+    - prefer_const_constructors
+    - prefer_single_quotes
+    - use_key_in_widget_constructors

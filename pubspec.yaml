@@ -1,0 +1,35 @@
+name: pagebind
+description: >-
+  Headless Flutter plugin for Android and iOS that captures or picks images from
+  the camera, photo picker, or document picker, compresses them, and binds them
+  into a single PDF.
+version: 1.0.0
+homepage: https://github.com/pagebind/pagebind
+repository: https://github.com/pagebind/pagebind
+topics:
+  - pdf
+  - camera
+  - image-compression
+  - document-scanner
+  - flutter-plugin
+
+environment:
+  sdk: '>=3.11.0 <4.0.0'
+  flutter: '>=3.41.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  plugin:
+    platforms:
+      android:
+        package: dev.pagebind.pagebind
+        pluginClass: PagebindPlugin
+      ios:
+        pluginClass: PagebindPlugin
