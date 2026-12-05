@@ -1,3 +1,7 @@
+## 0.9.2
+
+- Updated `homepage` and `repository` URLs in `pubspec.yaml` and `ios/pagebind.podspec` to `https://github.com/developer-celusion/pagebind`.
+
 ## 0.9.1
 
 - Updated `README.md` documentation.

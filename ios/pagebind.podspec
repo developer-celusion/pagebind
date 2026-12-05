@@ -1,13 +1,13 @@
 Pod::Spec.new do |s|
   s.name             = 'pagebind'
-  s.version          = '0.9.1'
+  s.version          = '0.9.2'
   s.summary          = 'Headless capture-to-PDF Flutter plugin.'
   s.description      = <<-DESC
 Headless Flutter plugin for Android and iOS that captures or picks images from
 the camera, photo picker, or document picker, compresses them, and binds them
 into a single PDF.
                        DESC
-  s.homepage         = 'https://github.com/pagebind/pagebind'
+  s.homepage         = 'https://github.com/developer-celusion/pagebind'
   s.license          = { :file => '../LICENSE' }
   s.author           = { 'Antarix Tandon' => 'antarix@example.com' }
   s.source           = { :path => '.' }
